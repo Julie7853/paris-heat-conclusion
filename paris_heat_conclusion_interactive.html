@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paris Urban Heat Vulnerability — Conclusion</title>
+<style>
+  :root {
+    --ink: #23313d;
+    --muted: #647482;
+    --paper: #f7f8f6;
+    --card: #ffffff;
+    --line: #e1e7e5;
+    --blue: #dce9f5;
+    --green: #e2eee5;
+    --sand: #f2eadc;
+    --accent: #315d72;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px;
+    background: var(--paper); color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .16em; font-weight: 700; }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.12; margin: 10px 0 8px; font-weight: 650; }
+  .intro { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 24px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  button {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+    color: var(--ink); text-align: left; padding: 17px 16px; cursor: pointer;
+    min-height: 112px; transition: .18s ease; font: inherit;
+  }
+  button:hover { transform: translateY(-2px); border-color: #9aabb5; }
+  button[aria-selected="true"] { background: var(--blue); border-color: #a9c0d2; }
+  .metric { display: block; font-size: clamp(25px, 4vw, 34px); font-weight: 700; letter-spacing: -.04em; }
+  .tab-label { display: block; margin-top: 6px; font-size: 13px; font-weight: 650; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    margin-top: 14px; padding: 25px; min-height: 190px;
+  }
+  .panel-kicker { color: var(--accent); font-size: 11px; letter-spacing: .12em; font-weight: 750; }
+  h2 { font-size: 22px; margin: 9px 0 12px; }
+  .panel p { margin: 0; font-size: 16px; line-height: 1.75; max-width: 740px; }
+  .note { color: var(--muted); font-size: 12px !important; margin-top: 12px !important; }
+  .takeaway {
+    margin-top: 18px; padding: 24px; border-radius: 16px;
+    background: var(--green); border: 1px solid #d3e2d6;
+  }
+  .takeaway .eyebrow { color: #4d6b57; }
+  .takeaway p { font-size: clamp(19px, 2.8vw, 25px); line-height: 1.4; font-weight: 620; margin: 10px 0 0; }
+  footer { color: var(--muted); font-size: 11px; margin-top: 18px; line-height: 1.5; }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px; }
+    .tabs { grid-template-columns: 1fr; }
+    button { min-height: 76px; }
+    .panel { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">INTERACTIVE CONCLUSION · PARIS, FRANCE</div>
+  <h1>Understanding Urban Heat Vulnerability</h1>
+  <p class="intro">Explore the three main findings of this study. Select a topic to reveal its key message.</p>
+
+  <div class="tabs" role="tablist" aria-label="Conclusion findings">
+    <button type="button" role="tab" id="tab-vulnerability" aria-selected="true" aria-controls="finding-panel" data-key="vulnerability">
+      <span class="metric">338</span><span class="tab-label">Priority IMUs</span>
+    </button>
+    <button type="button" role="tab" id="tab-green" aria-selected="false" aria-controls="finding-panel" data-key="green">
+      <span class="metric">Uneven</span><span class="tab-label">Green space distribution</span>
+    </button>
+    <button type="button" role="tab" id="tab-access" aria-selected="false" aria-controls="finding-panel" data-key="access">
+      <span class="metric">99.7%</span><span class="tab-label">Potential buffer coverage</span>
+    </button>
+  </div>
+
+  <section class="panel" id="finding-panel" role="tabpanel" aria-live="polite" aria-labelledby="tab-vulnerability">
+    <div class="panel-kicker" id="panel-kicker">FINDING 01</div>
+    <h2 id="panel-title">Heat vulnerability</h2>
+    <p id="panel-copy">The analysis identified 338 priority IMUs combining the highest daytime heat hazard, the highest sensitivity, and moderate difficulty in coping with heat.</p>
+    <p class="note" id="panel-note">IMU counts describe mapped spatial units, not individual residents or population shares.</p>
+  </section>
+
+  <section class="takeaway">
+    <div class="eyebrow">THE BIGGER PICTURE</div>
+    <p>Urban heat resilience is not only about the presence of cooling resources, but also about their distribution and practical accessibility.</p>
+  </section>
+
+  <footer>Interpretation note: 99.7% refers to 337 of 338 priority IMUs falling within at least one selected 500-meter facility buffer. It is not a population coverage rate. The drinking-fountain case study found an estimated 7-minute walk to the nearest fountain, with no major physical barriers observed along the route.</footer>
+</main>
+<script>
+const findings = {
+  vulnerability: {
+    kicker: "FINDING 01",
+    title: "Heat vulnerability",
+    copy: "The analysis identified 338 priority IMUs combining the highest daytime heat hazard, the highest sensitivity, and moderate difficulty in coping with heat.",
+    note: "IMU counts describe mapped spatial units, not individual residents or population shares."
+  },
+  green: {
+    kicker: "FINDING 02",
+    title: "Green space distribution",
+    copy: "Large green spaces are concentrated near the western and southeastern edges of Paris, while smaller green spaces are scattered across the central urban area. Their distribution does not consistently coincide with the identified priority areas.",
+    note: "This is a spatial observation from the project maps; it does not by itself measure park quality or actual cooling intensity."
+  },
+  access: {
+    kicker: "FINDING 03",
+    title: "Cooling resource accessibility",
+    copy: "337 of the 338 priority IMUs (approximately 99.7%) fall within at least one selected 500-meter facility buffer. A closer case study found that the nearest drinking fountain to the remaining IMU could be reached in an estimated 7-minute walk.",
+    note: "Buffer coverage is based on IMU counts and straight-line proximity. The case study illustrates why walking routes add useful context."
+  }
+};
+const buttons = [...document.querySelectorAll('[role="tab"]')];
+const panel = document.getElementById('finding-panel');
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const item = findings[button.dataset.key];
+    buttons.forEach(b => b.setAttribute('aria-selected', String(b === button)));
+    panel.setAttribute('aria-labelledby', button.id);
+    document.getElementById('panel-kicker').textContent = item.kicker;
+    document.getElementById('panel-title').textContent = item.title;
+    document.getElementById('panel-copy').textContent = item.copy;
+    document.getElementById('panel-note').textContent = item.note;
+  });
+});
+</script>
+</body>
+</html>
